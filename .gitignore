@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Models & datasets (keep small/documented or generated locally)
+*.csv
+!dataset/sample_urls.csv
+backend/models/*.joblib
+!backend/models/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node / Build artifacts
+node_modules/
+dist/
+build/
+*.zip
+*.xpi

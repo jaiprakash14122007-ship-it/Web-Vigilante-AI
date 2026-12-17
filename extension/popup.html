@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEB-VIGILANTE AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Web-Vigilante Logo" class="logo" />
+        <div>
+          <h1 class="title">WEB-VIGILANTE AI</h1>
+          <p class="subtitle">Your Intelligent Web Guardian</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause protection">
+        <input type="checkbox" id="toggle-protection" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card" id="status-card">
+      <div class="status-top">
+        <div class="status-badge" id="status-badge">SCANNING</div>
+        <div class="risk-pill" id="risk-pill">Risk: --/100</div>
+      </div>
+      <div class="domain-name" id="domain-name">Checking active tab...</div>
+      <div class="status-meta">
+        <span id="confidence-text">Confidence: --</span>
+        <span id="last-scan-text">Last analysis: --</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" id="btn-rescan">Rescan Page</button>
+        <button class="btn" id="btn-show-overlay">Show Overlay</button>
+        <button class="btn" id="btn-open-settings">Settings</button>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="details">Security Details</button>
+      <button class="tab" data-tab="history">Recent Scans</button>
+      <button class="tab" data-tab="about">About</button>
+    </nav>
+
+    <main class="tab-panels">
+      <section class="panel active" id="panel-details">
+        <div class="panel-block">
+          <h2>Detected Indicators</h2>
+          <ul class="reasons-list" id="reasons-list">
+            <li>Waiting for page analysis...</li>
+          </ul>
+        </div>
+        <div class="panel-block">
+          <h2>Recommendation</h2>
+          <p class="recommendation-text" id="recommendation-text">
+            Open any HTTP or HTTPS webpage to view real-time ML classification.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-history">
+        <div class="history-header">
+          <span>Domain-only privacy history</span>
+          <button class="link-btn" id="btn-clear-history">Clear</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="empty-state">No scans recorded yet.</div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-about">
+        <div class="panel-block">
+          <h2>WEB-VIGILANTE AI Engine</h2>
+          <p class="about-text">
+            Real-time browser security overlay powered by a scikit-learn Random Forest classifier
+            analyzing 26 lexical and structural URL features via a local FastAPI backend.
+          </p>
+        </div>
+        <div class="panel-block">
+          <h2>Privacy Commitment</h2>
+          <p class="about-text">
+            Zero inspection of passwords, cookies, or form inputs. Scan history stores only
+            website domains, classifications, risk scores, and timestamps — never URL query parameters.
+          </p>
+        </div>
+        <div class="panel-block backend-row">
+          <span>Backend status: <strong id="backend-status-text">Checking...</strong></span>
+          <button class="link-btn" id="btn-open-full-settings">Full Settings &rarr;</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

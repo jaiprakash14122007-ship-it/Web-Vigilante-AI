@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &amp; History — WEB-VIGILANTE AI</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Web-Vigilante AI" class="logo" />
+        <div>
+          <h1>WEB-VIGILANTE AI</h1>
+          <p>Protection Settings, Backend Diagnostics &amp; Scan History</p>
+        </div>
+      </div>
+      <div class="health-badge" id="health-badge">Checking backend...</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Protection &amp; Overlay Preferences</h2>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Enable Real-Time Protection</div>
+            <div class="setting-desc">Monitor supported web navigations and classify URLs.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-protection" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Show Floating Security Overlay</div>
+            <div class="setting-desc">Display the draggable security badge on webpages.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-overlay" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Warning Pulse Animation</div>
+            <div class="setting-desc">Subtle red alert pulse when a malicious URL is detected.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-animation" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Automatic URL Analysis</div>
+            <div class="setting-desc">Automatically send opened URLs to the ML backend without clicking Rescan.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-auto-analyze" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="backend-config">
+          <label for="opt-backend-url" class="setting-title">Backend API Endpoint</label>
+          <div class="input-group">
+            <input type="url" id="opt-backend-url" placeholder="http://127.0.0.1:8000" />
+            <button class="btn btn-primary" id="btn-save-backend">Save &amp; Test</button>
+          </div>
+          <div class="status-feedback" id="backend-feedback"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Privacy &amp; Security Architecture</h2>
+        <ul class="privacy-list">
+          <li><strong>No Page Content Inspection:</strong> Never reads passwords, cookies, form fields, or authentication tokens.</li>
+          <li><strong>Minimal History Storage:</strong> Scan history retains only the website domain, classification, risk score, and timestamp. Query parameters are discarded.</li>
+          <li><strong>No Silent Blocking:</strong> Provides probability-based guidance and risk explanations instead of silently blocking sites based solely on ML output.</li>
+          <li><strong>Honest Offline Reporting:</strong> If the backend server stops, the overlay reports a connection error rather than falsely displaying Safe.</li>
+        </ul>
+
+        <div class="model-box" id="model-box">
+          <h3>ML Engine Status</h3>
+          <p id="model-summary">Checking backend /model-info...</p>
+        </div>
+      </section>
+
+      <section class="card card-wide">
+        <div class="history-top">
+          <div>
+            <h2>Scan History</h2>
+            <p class="setting-desc">Recent domain classifications (up to 100 entries, stored locally).</p>
+          </div>
+          <button class="btn btn-danger" id="btn-clear-history">Clear Scan History</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Website Domain</th>
+                <th>Classification</th>
+                <th>Risk Score</th>
+                <th>Date &amp; Time</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="4" class="empty-cell">No scan history recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

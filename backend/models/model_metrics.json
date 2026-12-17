@@ -1,0 +1,81 @@
+{
+  "trained_at_utc": "2026-12-17T15:18:32.778518+00:00",
+  "dataset_file": "dataset\\sample_urls.csv",
+  "is_starter_dataset": true,
+  "dataset_stats": {
+    "raw_rows": 292,
+    "deduplicated_rows": 292,
+    "valid_samples": 292,
+    "skipped_samples": 0,
+    "benign_count": 156,
+    "malicious_count": 136
+  },
+  "evaluation_metrics": {
+    "accuracy": 0.9153,
+    "precision": 0.8438,
+    "recall": 1.0,
+    "f1_score": 0.9153,
+    "roc_auc": 0.9873,
+    "confusion_matrix": [
+      [
+        27,
+        5
+      ],
+      [
+        0,
+        27
+      ]
+    ],
+    "test_samples": 59,
+    "train_samples": 233
+  },
+  "top_features": [
+    {
+      "feature": "domain_entropy",
+      "importance": 0.1748
+    },
+    {
+      "feature": "domain_hyphens",
+      "importance": 0.1463
+    },
+    {
+      "feature": "domain_length",
+      "importance": 0.141
+    },
+    {
+      "feature": "num_hyphens",
+      "importance": 0.1203
+    },
+    {
+      "feature": "suspicious_keyword_count",
+      "importance": 0.0825
+    },
+    {
+      "feature": "domain_dots",
+      "importance": 0.0598
+    },
+    {
+      "feature": "has_suspicious_tld",
+      "importance": 0.0504
+    },
+    {
+      "feature": "url_length",
+      "importance": 0.0402
+    },
+    {
+      "feature": "domain_digit_ratio",
+      "importance": 0.0313
+    },
+    {
+      "feature": "num_dots",
+      "importance": 0.0286
+    }
+  ],
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 16,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 42
+  }
+}
